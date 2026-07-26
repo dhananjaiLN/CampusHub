@@ -27,7 +27,7 @@
       "npm --workspace client run lint:fix",
       "prettier --write"
     ],
-    "server/**/*.ts": [
+    "server/src/**/*.ts": [
       "npm --workspace server run lint:fix",
       "prettier --write"
     ],

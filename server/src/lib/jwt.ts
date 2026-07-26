@@ -1,4 +1,5 @@
 import jwt, { type JwtPayload as JsonWebTokenPayload } from 'jsonwebtoken';
+import { env } from '../config/env.js';
 
 export type JwtPayload = {
   id: string;
@@ -8,13 +9,7 @@ export type JwtPayload = {
 const ACCESS_TOKEN_EXPIRES_IN = '15m';
 
 function getJwtSecret(): string {
-  const jwtSecret = process.env.JWT_SECRET;
-
-  if (!jwtSecret) {
-    throw new Error('JWT_SECRET is missing');
-  }
-
-  return jwtSecret;
+  return env.JWT_SECRET;
 }
 
 function isJwtPayload(value: unknown): value is JsonWebTokenPayload & JwtPayload {

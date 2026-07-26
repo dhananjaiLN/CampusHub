@@ -8,6 +8,9 @@ type ErrorResponseBody = {
 };
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+  console.error('================ ERROR ================');
+  console.error(error);
+  console.error('=======================================');
   if (error instanceof AppError) {
     const body: ErrorResponseBody = {
       success: false,

@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { validate } from '../../middleware/validate.js';
 import { UserController } from './controller.js';
 import { UserRepository } from './repository.js';
-import { registerSchema } from './schemas.js';
+import { loginSchema, registerSchema } from './schemas.js';
 import { UserService } from './service.js';
 
 const userRepository = new UserRepository();
@@ -16,3 +16,5 @@ userRoutes.post(
   validate(registerSchema),
   userController.register.bind(userController),
 );
+
+userRoutes.post('/login', validate(loginSchema), userController.login.bind(userController));

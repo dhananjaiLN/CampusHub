@@ -1,8 +1,10 @@
-import type { RegisterInput } from './schemas.js';
-import { hashPassword } from '../../lib/password.js';
+import type { LoginInput, RegisterInput } from './schemas.js';
+import { hashPassword, verifyPassword } from '../../lib/password.js';
 import { UserRepository } from './repository.js';
 import { toPublicUser } from './dto.js';
 import { ConflictError } from '../../errors/ConflictError.js';
+import { UnauthorizedError } from '../../errors/UnauthorizedError.js';
+import { generateAccessToken } from '../../lib/jwt.js';
 
 export class UserService {
   constructor(private readonly userRepository: UserRepository) {}
@@ -23,5 +25,29 @@ export class UserService {
     });
 
     return toPublicUser(createdUser);
+  }
+
+  public async login(input: LoginInput) {
+    const user = await this.userRepository.findByEmail(input.email);
+
+    if (!user) {
+      throw new UnauthorizedError('Invalid email or password');
+    }
+
+    const isPasswordValid = await verifyPassword(input.password, user.passwordHash);
+
+    if (!isPasswordValid) {
+      throw new UnauthorizedError('Invalid email or password');
+    }
+
+    const accessToken = generateAccessToken({
+      id: user.id,
+      email: user.email,
+    });
+
+    return {
+      accessToken,
+      user: toPublicUser(user),
+    };
   }
 }

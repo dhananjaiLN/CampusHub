@@ -2,6 +2,7 @@ import type { RegisterInput } from './schemas.js';
 import { hashPassword } from '../../lib/password.js';
 import { UserRepository } from './repository.js';
 import { toPublicUser } from './dto.js';
+import { ConflictError } from '../../errors/ConflictError.js';
 
 export class UserService {
   constructor(private readonly userRepository: UserRepository) {}
@@ -10,7 +11,7 @@ export class UserService {
     const existingUser = await this.userRepository.findByEmail(input.email);
 
     if (existingUser) {
-      throw new Error('Email already registered');
+      throw new ConflictError('Email already registered');
     }
 
     const passwordHash = await hashPassword(input.password);

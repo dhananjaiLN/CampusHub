@@ -1,4 +1,5 @@
 import type { ErrorRequestHandler } from 'express';
+import { ZodError } from 'zod';
 import { AppError } from '../errors/AppError.js';
 
 type ErrorResponseBody = {
@@ -14,6 +15,18 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     };
 
     res.status(error.statusCode).json(body);
+    return;
+  }
+
+  if (error instanceof ZodError) {
+    res.status(400).json({
+      success: false,
+      message: 'Validation failed',
+      errors: error.issues.map((issue) => ({
+        field: issue.path.join('.') || 'body',
+        message: issue.message,
+      })),
+    });
     return;
   }
 

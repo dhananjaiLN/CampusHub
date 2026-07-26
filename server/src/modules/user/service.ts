@@ -1,6 +1,7 @@
 import type { RegisterInput } from './schemas.js';
 import { hashPassword } from '../../lib/password.js';
 import { UserRepository } from './repository.js';
+import { toPublicUser } from './dto.js';
 
 export class UserService {
   constructor(private readonly userRepository: UserRepository) {}
@@ -14,10 +15,12 @@ export class UserService {
 
     const passwordHash = await hashPassword(input.password);
 
-    return this.userRepository.create({
+    const createdUser = await this.userRepository.create({
       name: input.name,
       email: input.email,
       passwordHash,
     });
+
+    return toPublicUser(createdUser);
   }
 }

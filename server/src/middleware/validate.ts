@@ -1,20 +1,13 @@
-import type { ParamsDictionary, RequestHandler } from 'express-serve-static-core';
-import type { ParsedQs } from 'qs';
-import { z, type ZodTypeAny } from 'zod';
-import { BadRequestError } from '../errors/BadRequestError.js';
+import type { NextFunction, Request, Response } from 'express';
+import { z } from 'zod';
 
-export function validate<
-  TSchema extends ZodTypeAny,
-  P = ParamsDictionary,
-  ResBody = unknown,
-  ReqQuery = ParsedQs,
-  LocalsObj extends Record<string, unknown> = Record<string, unknown>,
->(schema: TSchema): RequestHandler<P, ResBody, z.infer<TSchema>, ReqQuery, LocalsObj> {
-  return (req, _res, next) => {
+export function validate<TSchema extends z.ZodTypeAny>(schema: TSchema) {
+  return (req: Request, _res: Response, next: NextFunction) => {
     const result = schema.safeParse(req.body);
 
     if (!result.success) {
-      throw new BadRequestError(result.error.issues[0]?.message ?? 'Request validation failed');
+      next(result.error);
+      return;
     }
 
     req.body = result.data;

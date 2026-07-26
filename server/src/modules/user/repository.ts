@@ -6,6 +6,17 @@ export class UserRepository {
     return prisma.user.create({ data });
   }
 
+  public updateName(id: string, name: string): Promise<User> {
+    return prisma.user.update({
+      where: {
+        id,
+      },
+      data: {
+        name,
+      },
+    });
+  }
+
   public findByEmail(email: string): Promise<User | null> {
     return prisma.user.findUnique({
       where: {

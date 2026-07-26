@@ -1,0 +1,17 @@
+info:
+  name: Get Current User - Invalid JWT
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: http://localhost:3000/api/v1/users/me
+  headers:
+    Authorization: Bearer invalid.jwt.token
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

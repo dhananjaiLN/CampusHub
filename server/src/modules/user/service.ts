@@ -1,4 +1,4 @@
-import type { LoginInput, RegisterInput } from './schemas.js';
+import type { LoginInput, RegisterInput, UpdateProfileInput } from './schemas.js';
 import { hashPassword, verifyPassword } from '../../lib/password.js';
 import { UserRepository } from './repository.js';
 import { toPublicUser } from './dto.js';
@@ -49,5 +49,11 @@ export class UserService {
       accessToken,
       user: toPublicUser(user),
     };
+  }
+
+  public async updateProfile(userId: string, input: UpdateProfileInput) {
+    const updatedUser = await this.userRepository.updateName(userId, input.name);
+
+    return toPublicUser(updatedUser);
   }
 }

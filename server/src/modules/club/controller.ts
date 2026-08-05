@@ -2,14 +2,6 @@ import type { NextFunction, Request, Response } from 'express';
 import type { CreateClubInput, UpdateClubInput } from './schemas.js';
 import { ClubService } from './service.js';
 
-function getRouteId(param: string | string[]): string {
-  if (Array.isArray(param)) {
-    return param[0] ?? '';
-  }
-
-  return param;
-}
-
 export class ClubController {
   constructor(private readonly clubService: ClubService) {}
 
@@ -28,7 +20,7 @@ export class ClubController {
 
   public async getById(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const club = await this.clubService.getClub(getRouteId(req.params.id));
+      const club = await this.clubService.getClub(req.params.id as string);
 
       res.status(200).json({
         success: true,
@@ -56,7 +48,7 @@ export class ClubController {
     try {
       const club = await this.clubService.updateClub(
         req.user.id,
-        getRouteId(req.params.id),
+        req.params.id as string,
         req.body as UpdateClubInput,
       );
 
@@ -71,7 +63,7 @@ export class ClubController {
 
   public async delete(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const club = await this.clubService.deleteClub(req.user.id, getRouteId(req.params.id));
+      const club = await this.clubService.deleteClub(req.user.id, req.params.id as string);
 
       res.status(200).json({
         success: true,
@@ -84,7 +76,7 @@ export class ClubController {
 
   public async join(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const member = await this.clubService.joinClub(req.user.id, getRouteId(req.params.id));
+      const member = await this.clubService.joinClub(req.user.id, req.params.id as string);
 
       res.status(200).json({
         success: true,
@@ -97,7 +89,7 @@ export class ClubController {
 
   public async leave(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const member = await this.clubService.leaveClub(req.user.id, getRouteId(req.params.id));
+      const member = await this.clubService.leaveClub(req.user.id, req.params.id as string);
 
       res.status(200).json({
         success: true,

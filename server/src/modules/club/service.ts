@@ -1,5 +1,5 @@
 import type { CreateClubInput, UpdateClubInput } from './schemas.js';
-import { ClubRole } from '../../generated/enums.js';
+import { ClubRole } from '../../../prisma/generated/enums.js';
 import { ConflictError } from '../../errors/ConflictError.js';
 import { ForbiddenError } from '../../errors/ForbiddenError.js';
 import { NotFoundError } from '../../errors/NotFoundError.js';
@@ -20,9 +20,9 @@ export class ClubService {
       name: input.name,
       description: input.description,
       category: input.category,
-      logoImageUrl: input.logoUrl,
+      logoUrl: input.logoUrl,
       coverImageUrl: input.coverImageUrl,
-      creator: {
+      owner: {
         connect: {
           id: userId,
         },
@@ -81,7 +81,7 @@ export class ClubService {
       name: input.name,
       description: input.description,
       category: input.category,
-      logoImageUrl: input.logoUrl,
+      logoUrl: input.logoUrl,
       coverImageUrl: input.coverImageUrl,
     });
 

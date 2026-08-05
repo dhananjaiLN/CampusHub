@@ -13,7 +13,6 @@ const clubController = new ClubController(clubService);
 export const clubRoutes = Router();
 
 clubRoutes.get('/', clubController.getAll.bind(clubController));
-
 clubRoutes.get('/:id', clubController.getById.bind(clubController));
 
 clubRoutes.post(

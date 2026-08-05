@@ -1,5 +1,5 @@
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../../prisma/generated/client.js';
 import { Pool } from 'pg';
 
 const globalForPrisma = globalThis as typeof globalThis & {
@@ -19,3 +19,9 @@ export const prisma =
 if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
 }
+
+console.log({
+  user: Reflect.has(prisma, 'user'),
+  club: Reflect.has(prisma, 'club'),
+  clubMember: Reflect.has(prisma, 'clubMember'),
+});

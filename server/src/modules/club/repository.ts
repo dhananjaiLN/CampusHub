@@ -1,5 +1,5 @@
-import type { Prisma, PrismaClient } from '../../generated/client.js';
-import type { ClubCategory, ClubRole } from '../../generated/enums.js';
+import type { Prisma, PrismaClient } from '../../../prisma/generated/client.js';
+import type { ClubCategory, ClubRole } from '../../../prisma/generated/enums.js';
 import { prisma } from '../../lib/prisma.js';
 
 type ClubWithOwnerAndMemberCount = {
@@ -31,10 +31,10 @@ type ClubMemberWithUser = {
   };
 };
 
-const db = prisma as unknown as PrismaClient;
+const db = prisma as PrismaClient;
 
-const clubWithCreatorAndMemberCountInclude = {
-  creator: {
+const clubWithOwnerAndMemberCountInclude = {
+  owner: {
     select: {
       id: true,
       name: true,
@@ -58,40 +58,43 @@ const clubMemberWithUserInclude = {
   },
 } satisfies Prisma.ClubMemberInclude;
 
-function mapClub(club: {
-  id: string;
-  name: string;
-  description: string;
-  category: ClubCategory;
-  logoImageUrl: string | null;
-  coverImageUrl: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-  creator: {
-    id: string;
-    name: string;
-    email: string;
-  };
-  _count: {
-    members: number;
-  };
-}): ClubWithOwnerAndMemberCount {
+type ClubWithOwnerAndMemberCountRecord = Prisma.ClubGetPayload<{
+  include: typeof clubWithOwnerAndMemberCountInclude;
+}>;
+
+type ClubMemberWithUserRecord = Prisma.ClubMemberGetPayload<{
+  include: typeof clubMemberWithUserInclude;
+}>;
+
+function mapClub(club: ClubWithOwnerAndMemberCountRecord): ClubWithOwnerAndMemberCount {
   return {
     id: club.id,
     name: club.name,
     description: club.description,
     category: club.category,
-    logoUrl: club.logoImageUrl,
+    logoUrl: club.logoUrl,
     coverImageUrl: club.coverImageUrl,
     createdAt: club.createdAt,
     updatedAt: club.updatedAt,
     owner: {
-      id: club.creator.id,
-      name: club.creator.name,
-      email: club.creator.email,
+      id: club.owner.id,
+      name: club.owner.name,
+      email: club.owner.email,
     },
     _count: {
       members: club._count.members,
+    },
+  };
+}
+
+function mapClubMember(clubMember: ClubMemberWithUserRecord): ClubMemberWithUser {
+  return {
+    role: clubMember.role,
+    joinedAt: clubMember.joinedAt,
+    user: {
+      id: clubMember.user.id,
+      name: clubMember.user.name,
+      email: clubMember.user.email,
     },
   };
 }
@@ -101,7 +104,7 @@ export class ClubRepository {
     return db.club
       .create({
         data,
-        include: clubWithCreatorAndMemberCountInclude,
+        include: clubWithOwnerAndMemberCountInclude,
       })
       .then((club) => mapClub(club));
   }
@@ -112,7 +115,7 @@ export class ClubRepository {
         where: {
           id,
         },
-        include: clubWithCreatorAndMemberCountInclude,
+        include: clubWithOwnerAndMemberCountInclude,
       })
       .then((club) => (club ? mapClub(club) : null));
   }
@@ -123,7 +126,7 @@ export class ClubRepository {
         where: {
           name,
         },
-        include: clubWithCreatorAndMemberCountInclude,
+        include: clubWithOwnerAndMemberCountInclude,
       })
       .then((club) => (club ? mapClub(club) : null));
   }
@@ -131,7 +134,7 @@ export class ClubRepository {
   public findAll(): Promise<ClubWithOwnerAndMemberCount[]> {
     return db.club
       .findMany({
-        include: clubWithCreatorAndMemberCountInclude,
+        include: clubWithOwnerAndMemberCountInclude,
         orderBy: {
           createdAt: 'desc',
         },
@@ -146,7 +149,7 @@ export class ClubRepository {
           id,
         },
         data,
-        include: clubWithCreatorAndMemberCountInclude,
+        include: clubWithOwnerAndMemberCountInclude,
       })
       .then((club) => mapClub(club));
   }
@@ -157,39 +160,45 @@ export class ClubRepository {
         where: {
           id,
         },
-        include: clubWithCreatorAndMemberCountInclude,
+        include: clubWithOwnerAndMemberCountInclude,
       })
       .then((club) => mapClub(club));
   }
 
   public addMember(data: Prisma.ClubMemberCreateInput): Promise<ClubMemberWithUser> {
-    return db.clubMember.create({
-      data,
-      include: clubMemberWithUserInclude,
-    });
+    return db.clubMember
+      .create({
+        data,
+        include: clubMemberWithUserInclude,
+      })
+      .then((clubMember) => mapClubMember(clubMember));
   }
 
   public findMember(clubId: string, userId: string): Promise<ClubMemberWithUser | null> {
-    return db.clubMember.findUnique({
-      where: {
-        clubId_userId: {
-          clubId,
-          userId,
+    return db.clubMember
+      .findUnique({
+        where: {
+          clubId_userId: {
+            clubId,
+            userId,
+          },
         },
-      },
-      include: clubMemberWithUserInclude,
-    });
+        include: clubMemberWithUserInclude,
+      })
+      .then((clubMember) => (clubMember ? mapClubMember(clubMember) : null));
   }
 
   public removeMember(clubId: string, userId: string): Promise<ClubMemberWithUser> {
-    return db.clubMember.delete({
-      where: {
-        clubId_userId: {
-          clubId,
-          userId,
+    return db.clubMember
+      .delete({
+        where: {
+          clubId_userId: {
+            clubId,
+            userId,
+          },
         },
-      },
-      include: clubMemberWithUserInclude,
-    });
+        include: clubMemberWithUserInclude,
+      })
+      .then((clubMember) => mapClubMember(clubMember));
   }
 }

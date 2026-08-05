@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/Button';
 import { useAuth } from '@/features/auth/use-auth';
+import { ClubGrid } from '@/features/clubs/ClubGrid';
 
 export function DashboardPage() {
   const auth = useAuth();
@@ -21,11 +22,16 @@ export function DashboardPage() {
           <Link to="/profile">
             <Button>View profile</Button>
           </Link>
+          <Link to="/clubs/create">
+            <Button variant="secondary">Create club</Button>
+          </Link>
           <Link to="/profile/edit">
             <Button variant="secondary">Edit profile</Button>
           </Link>
         </div>
       </div>
+
+      <ClubGrid />
 
       <div className="grid gap-6 md:grid-cols-3">
         <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6">

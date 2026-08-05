@@ -1,5 +1,5 @@
-import type * as runtime from '@prisma/client/runtime/client';
-import type * as Prisma from '../internal/prismaNamespace.js';
+import type * as runtime from "@prisma/client/runtime/client";
+import type * as Prisma from "../internal/prismaNamespace.js";
 /**
  * Model User
  *
@@ -93,19 +93,19 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
      * Count returned Users
-     **/
+    **/
     _count?: true | UserCountAggregateInputType;
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
      * Select which fields to find the minimum value
-     **/
+    **/
     _min?: UserMinAggregateInputType;
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
      * Select which fields to find the maximum value
-     **/
+    **/
     _max?: UserMaxAggregateInputType;
 };
 export type GetUserAggregateType<T extends UserAggregateArgs> = {
@@ -134,18 +134,20 @@ export type UserGroupByOutputType = {
     _max: UserMaxAggregateOutputType | null;
 };
 export type GetUserGroupByPayload<T extends UserGroupByArgs> = Prisma.PrismaPromise<Array<Prisma.PickEnumerable<UserGroupByOutputType, T['by']> & {
-    [P in keyof T & keyof UserGroupByOutputType]: P extends '_count' ? T[P] extends boolean ? number : Prisma.GetScalarType<T[P], UserGroupByOutputType[P]> : Prisma.GetScalarType<T[P], UserGroupByOutputType[P]>;
+    [P in ((keyof T) & (keyof UserGroupByOutputType))]: P extends '_count' ? T[P] extends boolean ? number : Prisma.GetScalarType<T[P], UserGroupByOutputType[P]> : Prisma.GetScalarType<T[P], UserGroupByOutputType[P]>;
 }>>;
 export type UserWhereInput = {
     AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
     OR?: Prisma.UserWhereInput[];
     NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
-    id?: Prisma.StringFilter<'User'> | string;
-    name?: Prisma.StringFilter<'User'> | string;
-    email?: Prisma.StringFilter<'User'> | string;
-    passwordHash?: Prisma.StringFilter<'User'> | string;
-    createdAt?: Prisma.DateTimeFilter<'User'> | Date | string;
-    updatedAt?: Prisma.DateTimeFilter<'User'> | Date | string;
+    id?: Prisma.StringFilter<"User"> | string;
+    name?: Prisma.StringFilter<"User"> | string;
+    email?: Prisma.StringFilter<"User"> | string;
+    passwordHash?: Prisma.StringFilter<"User"> | string;
+    createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+    updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+    ownedClubs?: Prisma.ClubListRelationFilter;
+    clubMemberships?: Prisma.ClubMemberListRelationFilter;
 };
 export type UserOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
@@ -154,6 +156,8 @@ export type UserOrderByWithRelationInput = {
     passwordHash?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
+    ownedClubs?: Prisma.ClubOrderByRelationAggregateInput;
+    clubMemberships?: Prisma.ClubMemberOrderByRelationAggregateInput;
 };
 export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: string;
@@ -161,11 +165,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
     AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
     OR?: Prisma.UserWhereInput[];
     NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
-    name?: Prisma.StringFilter<'User'> | string;
-    passwordHash?: Prisma.StringFilter<'User'> | string;
-    createdAt?: Prisma.DateTimeFilter<'User'> | Date | string;
-    updatedAt?: Prisma.DateTimeFilter<'User'> | Date | string;
-}, 'id' | 'email'>;
+    name?: Prisma.StringFilter<"User"> | string;
+    passwordHash?: Prisma.StringFilter<"User"> | string;
+    createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+    updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+    ownedClubs?: Prisma.ClubListRelationFilter;
+    clubMemberships?: Prisma.ClubMemberListRelationFilter;
+}, "id" | "email">;
 export type UserOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
     name?: Prisma.SortOrder;
@@ -181,12 +187,12 @@ export type UserScalarWhereWithAggregatesInput = {
     AND?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[];
     OR?: Prisma.UserScalarWhereWithAggregatesInput[];
     NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[];
-    id?: Prisma.StringWithAggregatesFilter<'User'> | string;
-    name?: Prisma.StringWithAggregatesFilter<'User'> | string;
-    email?: Prisma.StringWithAggregatesFilter<'User'> | string;
-    passwordHash?: Prisma.StringWithAggregatesFilter<'User'> | string;
-    createdAt?: Prisma.DateTimeWithAggregatesFilter<'User'> | Date | string;
-    updatedAt?: Prisma.DateTimeWithAggregatesFilter<'User'> | Date | string;
+    id?: Prisma.StringWithAggregatesFilter<"User"> | string;
+    name?: Prisma.StringWithAggregatesFilter<"User"> | string;
+    email?: Prisma.StringWithAggregatesFilter<"User"> | string;
+    passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string;
+    createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
+    updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
 };
 export type UserCreateInput = {
     id?: string;
@@ -195,6 +201,8 @@ export type UserCreateInput = {
     passwordHash: string;
     createdAt?: Date | string;
     updatedAt?: Date | string;
+    ownedClubs?: Prisma.ClubCreateNestedManyWithoutOwnerInput;
+    clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput;
 };
 export type UserUncheckedCreateInput = {
     id?: string;
@@ -203,6 +211,8 @@ export type UserUncheckedCreateInput = {
     passwordHash: string;
     createdAt?: Date | string;
     updatedAt?: Date | string;
+    ownedClubs?: Prisma.ClubUncheckedCreateNestedManyWithoutOwnerInput;
+    clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput;
 };
 export type UserUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -211,6 +221,8 @@ export type UserUpdateInput = {
     passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    ownedClubs?: Prisma.ClubUpdateManyWithoutOwnerNestedInput;
+    clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput;
 };
 export type UserUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -219,6 +231,8 @@ export type UserUncheckedUpdateInput = {
     passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    ownedClubs?: Prisma.ClubUncheckedUpdateManyWithoutOwnerNestedInput;
+    clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput;
 };
 export type UserCreateManyInput = {
     id?: string;
@@ -268,11 +282,169 @@ export type UserMinOrderByAggregateInput = {
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
 };
+export type UserScalarRelationFilter = {
+    is?: Prisma.UserWhereInput;
+    isNot?: Prisma.UserWhereInput;
+};
 export type StringFieldUpdateOperationsInput = {
     set?: string;
 };
 export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string;
+};
+export type UserCreateNestedOneWithoutOwnedClubsInput = {
+    create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedClubsInput, Prisma.UserUncheckedCreateWithoutOwnedClubsInput>;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedClubsInput;
+    connect?: Prisma.UserWhereUniqueInput;
+};
+export type UserUpdateOneRequiredWithoutOwnedClubsNestedInput = {
+    create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedClubsInput, Prisma.UserUncheckedCreateWithoutOwnedClubsInput>;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedClubsInput;
+    upsert?: Prisma.UserUpsertWithoutOwnedClubsInput;
+    connect?: Prisma.UserWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOwnedClubsInput, Prisma.UserUpdateWithoutOwnedClubsInput>, Prisma.UserUncheckedUpdateWithoutOwnedClubsInput>;
+};
+export type UserCreateNestedOneWithoutClubMembershipsInput = {
+    create?: Prisma.XOR<Prisma.UserCreateWithoutClubMembershipsInput, Prisma.UserUncheckedCreateWithoutClubMembershipsInput>;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubMembershipsInput;
+    connect?: Prisma.UserWhereUniqueInput;
+};
+export type UserUpdateOneRequiredWithoutClubMembershipsNestedInput = {
+    create?: Prisma.XOR<Prisma.UserCreateWithoutClubMembershipsInput, Prisma.UserUncheckedCreateWithoutClubMembershipsInput>;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubMembershipsInput;
+    upsert?: Prisma.UserUpsertWithoutClubMembershipsInput;
+    connect?: Prisma.UserWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClubMembershipsInput, Prisma.UserUpdateWithoutClubMembershipsInput>, Prisma.UserUncheckedUpdateWithoutClubMembershipsInput>;
+};
+export type UserCreateWithoutOwnedClubsInput = {
+    id?: string;
+    name: string;
+    email: string;
+    passwordHash: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    clubMemberships?: Prisma.ClubMemberCreateNestedManyWithoutUserInput;
+};
+export type UserUncheckedCreateWithoutOwnedClubsInput = {
+    id?: string;
+    name: string;
+    email: string;
+    passwordHash: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    clubMemberships?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutUserInput;
+};
+export type UserCreateOrConnectWithoutOwnedClubsInput = {
+    where: Prisma.UserWhereUniqueInput;
+    create: Prisma.XOR<Prisma.UserCreateWithoutOwnedClubsInput, Prisma.UserUncheckedCreateWithoutOwnedClubsInput>;
+};
+export type UserUpsertWithoutOwnedClubsInput = {
+    update: Prisma.XOR<Prisma.UserUpdateWithoutOwnedClubsInput, Prisma.UserUncheckedUpdateWithoutOwnedClubsInput>;
+    create: Prisma.XOR<Prisma.UserCreateWithoutOwnedClubsInput, Prisma.UserUncheckedCreateWithoutOwnedClubsInput>;
+    where?: Prisma.UserWhereInput;
+};
+export type UserUpdateToOneWithWhereWithoutOwnedClubsInput = {
+    where?: Prisma.UserWhereInput;
+    data: Prisma.XOR<Prisma.UserUpdateWithoutOwnedClubsInput, Prisma.UserUncheckedUpdateWithoutOwnedClubsInput>;
+};
+export type UserUpdateWithoutOwnedClubsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
+    passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    clubMemberships?: Prisma.ClubMemberUpdateManyWithoutUserNestedInput;
+};
+export type UserUncheckedUpdateWithoutOwnedClubsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
+    passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    clubMemberships?: Prisma.ClubMemberUncheckedUpdateManyWithoutUserNestedInput;
+};
+export type UserCreateWithoutClubMembershipsInput = {
+    id?: string;
+    name: string;
+    email: string;
+    passwordHash: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    ownedClubs?: Prisma.ClubCreateNestedManyWithoutOwnerInput;
+};
+export type UserUncheckedCreateWithoutClubMembershipsInput = {
+    id?: string;
+    name: string;
+    email: string;
+    passwordHash: string;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    ownedClubs?: Prisma.ClubUncheckedCreateNestedManyWithoutOwnerInput;
+};
+export type UserCreateOrConnectWithoutClubMembershipsInput = {
+    where: Prisma.UserWhereUniqueInput;
+    create: Prisma.XOR<Prisma.UserCreateWithoutClubMembershipsInput, Prisma.UserUncheckedCreateWithoutClubMembershipsInput>;
+};
+export type UserUpsertWithoutClubMembershipsInput = {
+    update: Prisma.XOR<Prisma.UserUpdateWithoutClubMembershipsInput, Prisma.UserUncheckedUpdateWithoutClubMembershipsInput>;
+    create: Prisma.XOR<Prisma.UserCreateWithoutClubMembershipsInput, Prisma.UserUncheckedCreateWithoutClubMembershipsInput>;
+    where?: Prisma.UserWhereInput;
+};
+export type UserUpdateToOneWithWhereWithoutClubMembershipsInput = {
+    where?: Prisma.UserWhereInput;
+    data: Prisma.XOR<Prisma.UserUpdateWithoutClubMembershipsInput, Prisma.UserUncheckedUpdateWithoutClubMembershipsInput>;
+};
+export type UserUpdateWithoutClubMembershipsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
+    passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    ownedClubs?: Prisma.ClubUpdateManyWithoutOwnerNestedInput;
+};
+export type UserUncheckedUpdateWithoutClubMembershipsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
+    passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    ownedClubs?: Prisma.ClubUncheckedUpdateManyWithoutOwnerNestedInput;
+};
+/**
+ * Count Type UserCountOutputType
+ */
+export type UserCountOutputType = {
+    ownedClubs: number;
+    clubMemberships: number;
+};
+export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    ownedClubs?: boolean | UserCountOutputTypeCountOwnedClubsArgs;
+    clubMemberships?: boolean | UserCountOutputTypeCountClubMembershipsArgs;
+};
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCountOutputType
+     */
+    select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null;
+};
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOwnedClubsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.ClubWhereInput;
+};
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClubMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.ClubMemberWhereInput;
 };
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -281,7 +453,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
     passwordHash?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-}, ExtArgs['result']['user']>;
+    ownedClubs?: boolean | Prisma.User$ownedClubsArgs<ExtArgs>;
+    clubMemberships?: boolean | Prisma.User$clubMembershipsArgs<ExtArgs>;
+    _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
+}, ExtArgs["result"]["user"]>;
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     name?: boolean;
@@ -289,7 +464,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
     passwordHash?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-}, ExtArgs['result']['user']>;
+}, ExtArgs["result"]["user"]>;
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     name?: boolean;
@@ -297,7 +472,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
     passwordHash?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-}, ExtArgs['result']['user']>;
+}, ExtArgs["result"]["user"]>;
 export type UserSelectScalar = {
     id?: boolean;
     name?: boolean;
@@ -306,10 +481,20 @@ export type UserSelectScalar = {
     createdAt?: boolean;
     updatedAt?: boolean;
 };
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<'id' | 'name' | 'email' | 'passwordHash' | 'createdAt' | 'updatedAt', ExtArgs['result']['user']>;
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>;
+export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    ownedClubs?: boolean | Prisma.User$ownedClubsArgs<ExtArgs>;
+    clubMemberships?: boolean | Prisma.User$clubMembershipsArgs<ExtArgs>;
+    _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
+};
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {};
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {};
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    name: 'User';
-    objects: {};
+    name: "User";
+    objects: {
+        ownedClubs: Prisma.$ClubPayload<ExtArgs>[];
+        clubMemberships: Prisma.$ClubMemberPayload<ExtArgs>[];
+    };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
         name: string;
@@ -317,7 +502,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
         passwordHash: string;
         createdAt: Date;
         updatedAt: Date;
-    }, ExtArgs['result']['user']>;
+    }, ExtArgs["result"]["user"]>;
     composites: {};
 };
 export type UserGetPayload<S extends boolean | null | undefined | UserDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$UserPayload, S>;
@@ -342,7 +527,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      *   }
      * })
      */
-    findUnique<T extends UserFindUniqueArgs>(args: Prisma.SelectSubset<T, UserFindUniqueArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findUnique', GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    findUnique<T extends UserFindUniqueArgs>(args: Prisma.SelectSubset<T, UserFindUniqueArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     /**
      * Find one User that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
@@ -355,7 +540,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      *   }
      * })
      */
-    findUniqueOrThrow<T extends UserFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, UserFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findUniqueOrThrow', GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    findUniqueOrThrow<T extends UserFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, UserFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
     /**
      * Find the first User that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
@@ -369,7 +554,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      *   }
      * })
      */
-    findFirst<T extends UserFindFirstArgs>(args?: Prisma.SelectSubset<T, UserFindFirstArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findFirst', GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    findFirst<T extends UserFindFirstArgs>(args?: Prisma.SelectSubset<T, UserFindFirstArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     /**
      * Find the first User that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
@@ -384,7 +569,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      *   }
      * })
      */
-    findFirstOrThrow<T extends UserFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, UserFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findFirstOrThrow', GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    findFirstOrThrow<T extends UserFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, UserFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
     /**
      * Find zero or more Users that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
@@ -401,7 +586,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      * const userWithIdOnly = await prisma.user.findMany({ select: { id: true } })
      *
      */
-    findMany<T extends UserFindManyArgs>(args?: Prisma.SelectSubset<T, UserFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'findMany', GlobalOmitOptions>>;
+    findMany<T extends UserFindManyArgs>(args?: Prisma.SelectSubset<T, UserFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>;
     /**
      * Create a User.
      * @param {UserCreateArgs} args - Arguments to create a User.
@@ -414,7 +599,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      * })
      *
      */
-    create<T extends UserCreateArgs>(args: Prisma.SelectSubset<T, UserCreateArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'create', GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    create<T extends UserCreateArgs>(args: Prisma.SelectSubset<T, UserCreateArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
     /**
      * Create many Users.
      * @param {UserCreateManyArgs} args - Arguments to create many Users.
@@ -450,7 +635,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      * Read more here: https://pris.ly/d/null-undefined
      *
      */
-    createManyAndReturn<T extends UserCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, UserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'createManyAndReturn', GlobalOmitOptions>>;
+    createManyAndReturn<T extends UserCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, UserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>;
     /**
      * Delete a User.
      * @param {UserDeleteArgs} args - Arguments to delete one User.
@@ -463,7 +648,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      * })
      *
      */
-    delete<T extends UserDeleteArgs>(args: Prisma.SelectSubset<T, UserDeleteArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'delete', GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    delete<T extends UserDeleteArgs>(args: Prisma.SelectSubset<T, UserDeleteArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
     /**
      * Update one User.
      * @param {UserUpdateArgs} args - Arguments to update one User.
@@ -479,7 +664,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      * })
      *
      */
-    update<T extends UserUpdateArgs>(args: Prisma.SelectSubset<T, UserUpdateArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'update', GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    update<T extends UserUpdateArgs>(args: Prisma.SelectSubset<T, UserUpdateArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
     /**
      * Delete zero or more Users.
      * @param {UserDeleteManyArgs} args - Arguments to filter Users to delete.
@@ -539,7 +724,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      * Read more here: https://pris.ly/d/null-undefined
      *
      */
-    updateManyAndReturn<T extends UserUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, UserUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'updateManyAndReturn', GlobalOmitOptions>>;
+    updateManyAndReturn<T extends UserUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, UserUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>;
     /**
      * Create or update one User.
      * @param {UserUpsertArgs} args - Arguments to update or create a User.
@@ -557,7 +742,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      *   }
      * })
      */
-    upsert<T extends UserUpsertArgs>(args: Prisma.SelectSubset<T, UserUpsertArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, 'upsert', GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    upsert<T extends UserUpsertArgs>(args: Prisma.SelectSubset<T, UserUpsertArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
     /**
      * Count the number of Users.
      * Note, that providing `undefined` is treated as the value not being there.
@@ -570,7 +755,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      *     // ... the filter for the Users we want to count
      *   }
      * })
-     **/
+    **/
     count<T extends UserCountArgs>(args?: Prisma.Subset<T, UserCountArgs>): Prisma.PrismaPromise<T extends runtime.Types.Utils.Record<'select', any> ? T['select'] extends true ? number : Prisma.GetScalarType<T['select'], UserCountAggregateOutputType> : number>;
     /**
      * Allows you to perform aggregations operations on a User.
@@ -595,7 +780,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      *   },
      *   take: 10,
      * })
-     **/
+    **/
     aggregate<T extends UserAggregateArgs>(args: Prisma.Subset<T, UserAggregateArgs>): Prisma.PrismaPromise<GetUserAggregateType<T>>;
     /**
      * Group by User.
@@ -614,20 +799,25 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
      *   },
      * })
      *
-     **/
-    groupBy<T extends UserGroupByArgs, HasSelectOrTake extends Prisma.Or<Prisma.Extends<'skip', Prisma.Keys<T>>, Prisma.Extends<'take', Prisma.Keys<T>>>, OrderByArg extends (Prisma.True extends HasSelectOrTake ? {
+    **/
+    groupBy<T extends UserGroupByArgs, HasSelectOrTake extends Prisma.Or<Prisma.Extends<'skip', Prisma.Keys<T>>, Prisma.Extends<'take', Prisma.Keys<T>>>, OrderByArg extends Prisma.True extends HasSelectOrTake ? {
         orderBy: UserGroupByArgs['orderBy'];
     } : {
         orderBy?: UserGroupByArgs['orderBy'];
-    }), OrderFields extends Prisma.ExcludeUnderscoreKeys<Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>>, ByFields extends Prisma.MaybeTupleToUnion<T['by']>, ByValid extends Prisma.Has<ByFields, OrderFields>, HavingFields extends Prisma.GetHavingFields<T['having']>, HavingValid extends Prisma.Has<ByFields, HavingFields>, ByEmpty extends (T['by'] extends never[] ? Prisma.True : Prisma.False), InputErrors extends (ByEmpty extends Prisma.True ? `Error: "by" must not be empty.` : HavingValid extends Prisma.False ? {
-        [P in HavingFields]: P extends ByFields ? never : P extends string ? `Error: Field "${P}" used in "having" needs to be provided in "by".` : [Error, 'Field ', P, ` in "having" needs to be provided in "by"`];
+    }, OrderFields extends Prisma.ExcludeUnderscoreKeys<Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>>, ByFields extends Prisma.MaybeTupleToUnion<T['by']>, ByValid extends Prisma.Has<ByFields, OrderFields>, HavingFields extends Prisma.GetHavingFields<T['having']>, HavingValid extends Prisma.Has<ByFields, HavingFields>, ByEmpty extends T['by'] extends never[] ? Prisma.True : Prisma.False, InputErrors extends ByEmpty extends Prisma.True ? `Error: "by" must not be empty.` : HavingValid extends Prisma.False ? {
+        [P in HavingFields]: P extends ByFields ? never : P extends string ? `Error: Field "${P}" used in "having" needs to be provided in "by".` : [
+            Error,
+            'Field ',
+            P,
+            ` in "having" needs to be provided in "by"`
+        ];
     }[HavingFields] : 'take' extends Prisma.Keys<T> ? 'orderBy' extends Prisma.Keys<T> ? ByValid extends Prisma.True ? {} : {
         [P in OrderFields]: P extends ByFields ? never : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
     }[OrderFields] : 'Error: If you provide "take", you also need to provide "orderBy"' : 'skip' extends Prisma.Keys<T> ? 'orderBy' extends Prisma.Keys<T> ? ByValid extends Prisma.True ? {} : {
         [P in OrderFields]: P extends ByFields ? never : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
     }[OrderFields] : 'Error: If you provide "skip", you also need to provide "orderBy"' : ByValid extends Prisma.True ? {} : {
         [P in OrderFields]: P extends ByFields ? never : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
-    }[OrderFields])>(args: Prisma.SubsetIntersection<T, UserGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>;
+    }[OrderFields]>(args: Prisma.SubsetIntersection<T, UserGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>;
     /**
      * Fields of the User model
      */
@@ -640,7 +830,9 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
  * https://github.com/prisma/prisma-client-js/issues/707
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: 'PrismaPromise';
+    readonly [Symbol.toStringTag]: "PrismaPromise";
+    ownedClubs<T extends Prisma.User$ownedClubsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownedClubsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    clubMemberships<T extends Prisma.User$clubMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clubMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -666,12 +858,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the User model
  */
 export interface UserFieldRefs {
-    readonly id: Prisma.FieldRef<'User', 'String'>;
-    readonly name: Prisma.FieldRef<'User', 'String'>;
-    readonly email: Prisma.FieldRef<'User', 'String'>;
-    readonly passwordHash: Prisma.FieldRef<'User', 'String'>;
-    readonly createdAt: Prisma.FieldRef<'User', 'DateTime'>;
-    readonly updatedAt: Prisma.FieldRef<'User', 'DateTime'>;
+    readonly id: Prisma.FieldRef<"User", 'String'>;
+    readonly name: Prisma.FieldRef<"User", 'String'>;
+    readonly email: Prisma.FieldRef<"User", 'String'>;
+    readonly passwordHash: Prisma.FieldRef<"User", 'String'>;
+    readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>;
+    readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>;
 }
 /**
  * User findUnique
@@ -685,6 +877,10 @@ export type UserFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
      * Omit specific fields from the User
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
     /**
      * Filter, which User to fetch.
      */
@@ -703,6 +899,10 @@ export type UserFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
+    /**
      * Filter, which User to fetch.
      */
     where: Prisma.UserWhereUniqueInput;
@@ -719,6 +919,10 @@ export type UserFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
      * Omit specific fields from the User
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
     /**
      * Filter, which User to fetch.
      */
@@ -767,6 +971,10 @@ export type UserFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
+    /**
      * Filter, which User to fetch.
      */
     where?: Prisma.UserWhereInput;
@@ -813,6 +1021,10 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
      * Omit specific fields from the User
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
     /**
      * Filter, which Users to fetch.
      */
@@ -861,6 +1073,10 @@ export type UserCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
+    /**
      * The data needed to create a User.
      */
     data: Prisma.XOR<Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput>;
@@ -905,6 +1121,10 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
      * Omit specific fields from the User
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
     /**
      * The data needed to update a User.
      */
@@ -969,6 +1189,10 @@ export type UserUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
+    /**
      * The filter to search for the User to update in case it exists.
      */
     where: Prisma.UserWhereUniqueInput;
@@ -994,6 +1218,10 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
+    /**
      * Filter which User to delete.
      */
     where: Prisma.UserWhereUniqueInput;
@@ -1012,6 +1240,52 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
     limit?: number;
 };
 /**
+ * User.ownedClubs
+ */
+export type User$ownedClubsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Club
+     */
+    select?: Prisma.ClubSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Club
+     */
+    omit?: Prisma.ClubOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.ClubInclude<ExtArgs> | null;
+    where?: Prisma.ClubWhereInput;
+    orderBy?: Prisma.ClubOrderByWithRelationInput | Prisma.ClubOrderByWithRelationInput[];
+    cursor?: Prisma.ClubWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.ClubScalarFieldEnum | Prisma.ClubScalarFieldEnum[];
+};
+/**
+ * User.clubMemberships
+ */
+export type User$clubMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClubMember
+     */
+    select?: Prisma.ClubMemberSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the ClubMember
+     */
+    omit?: Prisma.ClubMemberOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.ClubMemberInclude<ExtArgs> | null;
+    where?: Prisma.ClubMemberWhereInput;
+    orderBy?: Prisma.ClubMemberOrderByWithRelationInput | Prisma.ClubMemberOrderByWithRelationInput[];
+    cursor?: Prisma.ClubMemberWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.ClubMemberScalarFieldEnum | Prisma.ClubMemberScalarFieldEnum[];
+};
+/**
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1023,5 +1297,9 @@ export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
      * Omit specific fields from the User
      */
     omit?: Prisma.UserOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.UserInclude<ExtArgs> | null;
 };
 //# sourceMappingURL=User.d.ts.map

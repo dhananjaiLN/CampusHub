@@ -1,6 +1,6 @@
-import * as runtime from '@prisma/client/runtime/client';
-import type * as Prisma from '../models.js';
-import { type PrismaClient } from './class.js';
+import * as runtime from "@prisma/client/runtime/client";
+import type * as Prisma from "../models.js";
+import { type PrismaClient } from "./class.js";
 export type * from '../models.js';
 export type DMMF = typeof runtime.DMMF;
 export type PrismaPromise<T> = runtime.Types.Public.PrismaPromise<T>;
@@ -33,8 +33,8 @@ export declare const Decimal: typeof runtime.Decimal;
 export type Decimal = runtime.Decimal;
 export type DecimalJsLike = runtime.DecimalJsLike;
 /**
- * Extensions
- */
+* Extensions
+*/
 export type Extension = runtime.Types.Extensions.UserArgs;
 export declare const getExtensionContext: typeof runtime.Extensions.getExtensionContext;
 export type Args<T, F extends runtime.Operation> = runtime.Types.Public.Args<T, F>;
@@ -61,9 +61,9 @@ export type InputJsonObject = runtime.InputJsonObject;
 export type InputJsonArray = runtime.InputJsonArray;
 export type InputJsonValue = runtime.InputJsonValue;
 export declare const NullTypes: {
-    DbNull: new (secret: never) => typeof runtime.DbNull;
-    JsonNull: new (secret: never) => typeof runtime.JsonNull;
-    AnyNull: new (secret: never) => typeof runtime.AnyNull;
+    DbNull: (new (secret: never) => typeof runtime.DbNull);
+    JsonNull: (new (secret: never) => typeof runtime.JsonNull);
+    AnyNull: (new (secret: never) => typeof runtime.AnyNull);
 };
 /**
  * Helper for filtering JSON entries that have `null` on the database (empty on the db)
@@ -193,9 +193,9 @@ type _Record<K extends keyof any, T> = {
 type NoExpand<T> = T extends unknown ? T : never;
 export type AtLeast<O extends object, K extends string> = NoExpand<O extends unknown ? (K extends keyof O ? {
     [P in K]: O[P];
-} & O : O) | ({
+} & O : O) | {
     [P in keyof O as P extends K ? P : never]-?: O[P];
-} & O) : never>;
+} & O : never>;
 type _Strict<U, _U = U> = U extends unknown ? U & OptionalFlat<_Record<Exclude<Keys<_U>, keyof U>, never>> : never;
 export type Strict<U extends object> = ComputeRaw<_Strict<U>>;
 /** End Helper Types for "Merge" **/
@@ -245,6 +245,8 @@ export type FieldRef<Model, FieldType> = runtime.FieldRef<Model, FieldType>;
 type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRef<Model, FieldType>;
 export declare const ModelName: {
     readonly User: "User";
+    readonly Club: "Club";
+    readonly ClubMember: "ClubMember";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export interface TypeMapCb<GlobalOmitOptions = {}> extends runtime.Types.Utils.Fn<{
@@ -257,7 +259,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         omit: GlobalOmitOptions;
     };
     meta: {
-        modelProps: 'user';
+        modelProps: "user" | "club" | "clubMember";
         txIsolationLevel: TransactionIsolationLevel;
     };
     model: {
@@ -335,6 +337,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
                 };
             };
         };
+        Club: {
+            payload: Prisma.$ClubPayload<ExtArgs>;
+            fields: Prisma.ClubFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.ClubFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.ClubFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>;
+                };
+                findFirst: {
+                    args: Prisma.ClubFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.ClubFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>;
+                };
+                findMany: {
+                    args: Prisma.ClubFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>[];
+                };
+                create: {
+                    args: Prisma.ClubCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>;
+                };
+                createMany: {
+                    args: Prisma.ClubCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.ClubCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>[];
+                };
+                delete: {
+                    args: Prisma.ClubDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>;
+                };
+                update: {
+                    args: Prisma.ClubUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.ClubDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.ClubUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.ClubUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>[];
+                };
+                upsert: {
+                    args: Prisma.ClubUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubPayload>;
+                };
+                aggregate: {
+                    args: Prisma.ClubAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateClub>;
+                };
+                groupBy: {
+                    args: Prisma.ClubGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ClubGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.ClubCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ClubCountAggregateOutputType> | number;
+                };
+            };
+        };
+        ClubMember: {
+            payload: Prisma.$ClubMemberPayload<ExtArgs>;
+            fields: Prisma.ClubMemberFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.ClubMemberFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.ClubMemberFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>;
+                };
+                findFirst: {
+                    args: Prisma.ClubMemberFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.ClubMemberFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>;
+                };
+                findMany: {
+                    args: Prisma.ClubMemberFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>[];
+                };
+                create: {
+                    args: Prisma.ClubMemberCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>;
+                };
+                createMany: {
+                    args: Prisma.ClubMemberCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.ClubMemberCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>[];
+                };
+                delete: {
+                    args: Prisma.ClubMemberDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>;
+                };
+                update: {
+                    args: Prisma.ClubMemberUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.ClubMemberDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.ClubMemberUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.ClubMemberUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>[];
+                };
+                upsert: {
+                    args: Prisma.ClubMemberUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ClubMemberPayload>;
+                };
+                aggregate: {
+                    args: Prisma.ClubMemberAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateClubMember>;
+                };
+                groupBy: {
+                    args: Prisma.ClubMemberGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ClubMemberGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.ClubMemberCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ClubMemberCountAggregateOutputType> | number;
+                };
+            };
+        };
     };
 } & {
     other: {
@@ -378,6 +528,25 @@ export declare const UserScalarFieldEnum: {
     readonly updatedAt: "updatedAt";
 };
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
+export declare const ClubScalarFieldEnum: {
+    readonly id: "id";
+    readonly name: "name";
+    readonly description: "description";
+    readonly category: "category";
+    readonly logoUrl: "logoUrl";
+    readonly coverImageUrl: "coverImageUrl";
+    readonly ownerId: "ownerId";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type ClubScalarFieldEnum = (typeof ClubScalarFieldEnum)[keyof typeof ClubScalarFieldEnum];
+export declare const ClubMemberScalarFieldEnum: {
+    readonly clubId: "clubId";
+    readonly userId: "userId";
+    readonly role: "role";
+    readonly joinedAt: "joinedAt";
+};
+export type ClubMemberScalarFieldEnum = (typeof ClubMemberScalarFieldEnum)[keyof typeof ClubMemberScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";
@@ -388,6 +557,11 @@ export declare const QueryMode: {
     readonly insensitive: "insensitive";
 };
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];
+export declare const NullsOrder: {
+    readonly first: "first";
+    readonly last: "last";
+};
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder];
 /**
  * Field references
  */
@@ -407,6 +581,22 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>;
+/**
+ * Reference to a field of type 'ClubCategory'
+ */
+export type EnumClubCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClubCategory'>;
+/**
+ * Reference to a field of type 'ClubCategory[]'
+ */
+export type ListEnumClubCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClubCategory[]'>;
+/**
+ * Reference to a field of type 'ClubRole'
+ */
+export type EnumClubRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClubRole'>;
+/**
+ * Reference to a field of type 'ClubRole[]'
+ */
+export type ListEnumClubRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClubRole[]'>;
 /**
  * Reference to a field of type 'Int'
  */
@@ -563,6 +753,8 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter;
 export type GlobalOmitConfig = {
     user?: Prisma.UserOmit;
+    club?: Prisma.ClubOmit;
+    clubMember?: Prisma.ClubMemberOmit;
 };
 export type LogLevel = 'info' | 'query' | 'warn' | 'error';
 export type LogDefinition = {

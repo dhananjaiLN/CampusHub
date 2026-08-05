@@ -1,4 +1,5 @@
-import type * as Prisma from './internal/prismaNamespace.js';
+import * as $Enums from "./enums.js";
+import type * as Prisma from "./internal/prismaNamespace.js";
 export type StringFilter<$PrismaModel = never> = {
     equals?: string | Prisma.StringFieldRefInput<$PrismaModel>;
     in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>;
@@ -52,6 +53,71 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     _count?: Prisma.NestedIntFilter<$PrismaModel>;
     _min?: Prisma.NestedDateTimeFilter<$PrismaModel>;
     _max?: Prisma.NestedDateTimeFilter<$PrismaModel>;
+};
+export type EnumClubCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClubCategory | Prisma.EnumClubCategoryFieldRefInput<$PrismaModel>;
+    in?: $Enums.ClubCategory[] | Prisma.ListEnumClubCategoryFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.ClubCategory[] | Prisma.ListEnumClubCategoryFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumClubCategoryFilter<$PrismaModel> | $Enums.ClubCategory;
+};
+export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null;
+    in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    lt?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    lte?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    gt?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    gte?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    contains?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    mode?: Prisma.QueryMode;
+    not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null;
+};
+export type SortOrderInput = {
+    sort: Prisma.SortOrder;
+    nulls?: Prisma.NullsOrder;
+};
+export type EnumClubCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClubCategory | Prisma.EnumClubCategoryFieldRefInput<$PrismaModel>;
+    in?: $Enums.ClubCategory[] | Prisma.ListEnumClubCategoryFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.ClubCategory[] | Prisma.ListEnumClubCategoryFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumClubCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ClubCategory;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumClubCategoryFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumClubCategoryFilter<$PrismaModel>;
+};
+export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null;
+    in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    lt?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    lte?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    gt?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    gte?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    contains?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    mode?: Prisma.QueryMode;
+    not?: Prisma.NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null;
+    _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+    _min?: Prisma.NestedStringNullableFilter<$PrismaModel>;
+    _max?: Prisma.NestedStringNullableFilter<$PrismaModel>;
+};
+export type EnumClubRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClubRole | Prisma.EnumClubRoleFieldRefInput<$PrismaModel>;
+    in?: $Enums.ClubRole[] | Prisma.ListEnumClubRoleFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.ClubRole[] | Prisma.ListEnumClubRoleFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumClubRoleFilter<$PrismaModel> | $Enums.ClubRole;
+};
+export type EnumClubRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClubRole | Prisma.EnumClubRoleFieldRefInput<$PrismaModel>;
+    in?: $Enums.ClubRole[] | Prisma.ListEnumClubRoleFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.ClubRole[] | Prisma.ListEnumClubRoleFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumClubRoleWithAggregatesFilter<$PrismaModel> | $Enums.ClubRole;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumClubRoleFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumClubRoleFilter<$PrismaModel>;
 };
 export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | Prisma.StringFieldRefInput<$PrismaModel>;
@@ -114,5 +180,74 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     _count?: Prisma.NestedIntFilter<$PrismaModel>;
     _min?: Prisma.NestedDateTimeFilter<$PrismaModel>;
     _max?: Prisma.NestedDateTimeFilter<$PrismaModel>;
+};
+export type NestedEnumClubCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClubCategory | Prisma.EnumClubCategoryFieldRefInput<$PrismaModel>;
+    in?: $Enums.ClubCategory[] | Prisma.ListEnumClubCategoryFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.ClubCategory[] | Prisma.ListEnumClubCategoryFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumClubCategoryFilter<$PrismaModel> | $Enums.ClubCategory;
+};
+export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null;
+    in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    lt?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    lte?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    gt?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    gte?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    contains?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null;
+};
+export type NestedEnumClubCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClubCategory | Prisma.EnumClubCategoryFieldRefInput<$PrismaModel>;
+    in?: $Enums.ClubCategory[] | Prisma.ListEnumClubCategoryFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.ClubCategory[] | Prisma.ListEnumClubCategoryFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumClubCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ClubCategory;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumClubCategoryFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumClubCategoryFilter<$PrismaModel>;
+};
+export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null;
+    in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    lt?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    lte?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    gt?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    gte?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    contains?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null;
+    _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+    _min?: Prisma.NestedStringNullableFilter<$PrismaModel>;
+    _max?: Prisma.NestedStringNullableFilter<$PrismaModel>;
+};
+export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null;
+    in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null;
+    notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null;
+    lt?: number | Prisma.IntFieldRefInput<$PrismaModel>;
+    lte?: number | Prisma.IntFieldRefInput<$PrismaModel>;
+    gt?: number | Prisma.IntFieldRefInput<$PrismaModel>;
+    gte?: number | Prisma.IntFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null;
+};
+export type NestedEnumClubRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClubRole | Prisma.EnumClubRoleFieldRefInput<$PrismaModel>;
+    in?: $Enums.ClubRole[] | Prisma.ListEnumClubRoleFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.ClubRole[] | Prisma.ListEnumClubRoleFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumClubRoleFilter<$PrismaModel> | $Enums.ClubRole;
+};
+export type NestedEnumClubRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ClubRole | Prisma.EnumClubRoleFieldRefInput<$PrismaModel>;
+    in?: $Enums.ClubRole[] | Prisma.ListEnumClubRoleFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.ClubRole[] | Prisma.ListEnumClubRoleFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumClubRoleWithAggregatesFilter<$PrismaModel> | $Enums.ClubRole;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumClubRoleFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumClubRoleFilter<$PrismaModel>;
 };
 //# sourceMappingURL=commonInputTypes.d.ts.map

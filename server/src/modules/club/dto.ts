@@ -1,19 +1,7 @@
-import type { User } from '@prisma/client';
+import type { User } from '../../../prisma/generated/client.js';
+import type { ClubCategory, ClubRole, ClubStatus } from '../../../prisma/generated/enums.js';
 
 type PublicClubOwner = Pick<User, 'id' | 'name' | 'email'>;
-
-type ClubCategory =
-  | 'TECHNOLOGY'
-  | 'SPORTS'
-  | 'CULTURAL'
-  | 'MUSIC'
-  | 'LITERATURE'
-  | 'ROBOTICS'
-  | 'PHOTOGRAPHY'
-  | 'ENTREPRENEURSHIP'
-  | 'OTHER';
-
-type ClubRole = 'ADMIN' | 'MEMBER';
 
 type ClubWithOwnerAndMemberCount = {
   id: string;
@@ -22,6 +10,7 @@ type ClubWithOwnerAndMemberCount = {
   category: ClubCategory;
   logoUrl: string | null;
   coverImageUrl: string | null;
+  status: ClubStatus;
   createdAt: Date;
   updatedAt: Date;
   owner: PublicClubOwner;
@@ -43,6 +32,7 @@ export type PublicClub = {
   category: ClubCategory;
   logoUrl: string | null;
   coverImageUrl: string | null;
+  status: ClubStatus;
   createdAt: Date;
   updatedAt: Date;
   owner: PublicClubOwner;
@@ -55,8 +45,18 @@ export type PublicClubMember = Pick<User, 'id' | 'name' | 'email'> & {
 };
 
 export function toPublicClub(club: ClubWithOwnerAndMemberCount): PublicClub {
-  const { id, name, description, category, logoUrl, coverImageUrl, createdAt, updatedAt, owner } =
-    club;
+  const {
+    id,
+    name,
+    description,
+    category,
+    logoUrl,
+    coverImageUrl,
+    status,
+    createdAt,
+    updatedAt,
+    owner,
+  } = club;
 
   return {
     id,
@@ -65,6 +65,7 @@ export function toPublicClub(club: ClubWithOwnerAndMemberCount): PublicClub {
     category,
     logoUrl,
     coverImageUrl,
+    status,
     createdAt,
     updatedAt,
     owner: {
@@ -87,3 +88,4 @@ export function toPublicClubMember(clubMember: ClubMemberWithUser): PublicClubMe
     joinedAt,
   };
 }
+

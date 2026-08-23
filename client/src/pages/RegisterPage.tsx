@@ -47,34 +47,37 @@ export function RegisterPage() {
 
   return (
     <PageLayout>
-      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-12">
-        <div className="rounded-[28px] border border-slate-800 bg-slate-950/70 p-8 shadow-2xl shadow-slate-950/40 backdrop-blur">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-400">
-              CampusHub
-            </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-50">
+      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-12 animate-fadeIn">
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 card-shadow">
+          <div className="flex flex-col items-center text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#161326] font-heading text-2xl font-black text-white shadow-md mb-4">
+              C
+            </div>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#FF5A5F]">
+              Join CampusHub
+            </span>
+            <h1 className="mt-2 font-heading text-2xl font-extrabold tracking-tight text-[#161326] sm:text-3xl">
               Create your account
             </h1>
-            <p className="mt-2 text-sm text-slate-400">
-              Join CampusHub to manage your student workspace.
+            <p className="mt-1.5 text-xs text-slate-500">
+              Get started to connect with student clubs & campus events.
             </p>
           </div>
 
           <form className="mt-8 space-y-5" onSubmit={onSubmit} noValidate>
             <FormField
-              label="Name"
+              label="Full Name"
               type="text"
               autoComplete="name"
-              placeholder="Your name"
+              placeholder="Your full name"
               {...register('name')}
               error={errors.name?.message}
             />
             <FormField
-              label="Email"
+              label="Campus Email"
               type="email"
               autoComplete="email"
-              placeholder="you@example.com"
+              placeholder="you@university.edu"
               {...register('email')}
               error={errors.email?.message}
             />
@@ -82,24 +85,26 @@ export function RegisterPage() {
               label="Password"
               type="password"
               autoComplete="new-password"
-              placeholder="Create a strong password"
+              placeholder="Minimum 8 characters"
               {...register('password')}
               error={errors.password?.message}
             />
             {errors.root?.message ? (
-              <p className="text-sm text-rose-400">{errors.root.message}</p>
+              <p className="text-xs font-medium text-rose-500 animate-fadeIn">
+                {errors.root.message}
+              </p>
             ) : null}
 
-            <Button type="submit" className="w-full" disabled={registerMutation.isPending}>
-              {registerMutation.isPending ? 'Creating account...' : 'Create account'}
+            <Button type="submit" variant="accent" className="w-full py-3 text-sm" disabled={registerMutation.isPending}>
+              {registerMutation.isPending ? 'Creating account...' : 'Create CampusHub Account'}
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-400">
-            Already have an account?{' '}
+          <p className="mt-6 text-center text-xs text-slate-500">
+            Already registered?{' '}
             <Link
               to="/login"
-              className="font-semibold text-cyan-400 transition hover:text-cyan-300"
+              className="font-bold text-[#FF5A5F] transition hover:underline"
             >
               Sign in
             </Link>

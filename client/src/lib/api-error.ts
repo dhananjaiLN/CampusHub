@@ -24,7 +24,20 @@ export function getFriendlyErrorMessage(error: unknown): string {
   const responseData = response.data as ApiErrorResponse | undefined;
 
   if (response.status === 400 && responseData?.errors?.length) {
-    return responseData.errors[0].message;
+    const firstError = responseData.errors[0];
+    let msg = firstError.message;
+    if (msg.includes('contain at least 10 character')) {
+      return 'Description must be at least 10 characters.';
+    }
+    if (firstError.field) {
+      const fieldName = firstError.field.charAt(0).toUpperCase() + firstError.field.slice(1);
+      if (msg.includes('contain at least')) {
+        const match = msg.match(/\d+/);
+        return `${fieldName} must be at least ${match ? match[0] : ''} characters.`;
+      }
+      return `${fieldName}: ${msg}`;
+    }
+    return msg;
   }
 
   return (

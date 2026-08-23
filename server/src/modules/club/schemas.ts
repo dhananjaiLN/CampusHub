@@ -1,4 +1,4 @@
-import { ClubCategory } from '../../generated/enums.js';
+import { ClubCategory, ClubRole } from '../../generated/enums.js';
 import { z } from 'zod';
 
 const clubNameSchema = z.string().trim().min(3).max(100);
@@ -16,5 +16,13 @@ export const createClubSchema = z.object({
 
 export const updateClubSchema = createClubSchema.partial().strict();
 
+export const updateMemberRoleSchema = z
+  .object({
+    role: z.nativeEnum(ClubRole),
+  })
+  .strict();
+
 export type CreateClubInput = z.infer<typeof createClubSchema>;
 export type UpdateClubInput = z.infer<typeof updateClubSchema>;
+export type UpdateMemberRoleInput = z.infer<typeof updateMemberRoleSchema>;
+

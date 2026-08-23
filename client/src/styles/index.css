@@ -1,1 +1,85 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --color-ivory-50: #FFFCF8;
+  --color-ivory-100: #F8F6F0;
+  --color-coral-500: #FF5A5F;
+  --color-coral-600: #E0484D;
+}
+
+@layer base {
+  body {
+    background-color: #FFFCF8;
+    color: #161326;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Custom animations & scrollbars */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Light Theme Card Elevation */
+.card-shadow {
+  box-shadow: 0 4px 20px -2px rgba(22, 19, 38, 0.05), 0 2px 6px -1px rgba(22, 19, 38, 0.03);
+}
+
+.card-shadow-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -4px rgba(22, 19, 38, 0.08), 0 4px 10px -2px rgba(22, 19, 38, 0.04);
+}
+
+/* Radial Glow Bloom & Dot-Grid Textures */
+.radial-glow-dark {
+  background: radial-gradient(circle at top right, rgba(255, 90, 95, 0.25), transparent 60%),
+              radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.2), transparent 60%),
+              #161326;
+}
+
+.dot-grid-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.1) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFCF8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E2DDF0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}

@@ -30,3 +30,57 @@ export const ClubRole = {
 } as const
 
 export type ClubRole = (typeof ClubRole)[keyof typeof ClubRole]
+
+
+export const UserRole = {
+  STUDENT: 'STUDENT',
+  ADMIN: 'ADMIN'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const ClubStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ClubStatus = (typeof ClubStatus)[keyof typeof ClubStatus]
+
+
+export const EventStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  CANCELLED: 'CANCELLED',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type EventStatus = (typeof EventStatus)[keyof typeof EventStatus]
+
+
+export const AnnouncementStatus = {
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type AnnouncementStatus = (typeof AnnouncementStatus)[keyof typeof AnnouncementStatus]
+
+
+export const NotificationType = {
+  CLUB_APPROVED: 'CLUB_APPROVED',
+  CLUB_REJECTED: 'CLUB_REJECTED',
+  EVENT_PUBLISHED: 'EVENT_PUBLISHED',
+  EVENT_UPDATED: 'EVENT_UPDATED',
+  EVENT_CANCELLED: 'EVENT_CANCELLED',
+  EVENT_COMPLETED: 'EVENT_COMPLETED',
+  EVENT_REGISTRATION_CONFIRMED: 'EVENT_REGISTRATION_CONFIRMED',
+  EVENT_REGISTRATION_CANCELLED: 'EVENT_REGISTRATION_CANCELLED',
+  MEMBER_ADDED: 'MEMBER_ADDED',
+  MEMBER_REMOVED: 'MEMBER_REMOVED',
+  MEMBER_PROMOTED: 'MEMBER_PROMOTED',
+  MEMBER_DEMOTED: 'MEMBER_DEMOTED',
+  ANNOUNCEMENT_CREATED: 'ANNOUNCEMENT_CREATED'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

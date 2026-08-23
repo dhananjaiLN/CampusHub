@@ -23,12 +23,22 @@ export type PublicClub = {
   name: string;
   description: string;
   category: ClubCategory;
+  status?: 'PENDING' | 'APPROVED' | 'REJECTED';
   logoUrl: string | null;
   coverImageUrl: string | null;
   createdAt: string;
   updatedAt: string;
   owner: ClubOwner;
   memberCount: number;
+  isMember?: boolean;
+};
+
+export type PublicClubMember = {
+  id: string;
+  name: string;
+  email: string;
+  role: 'ADMIN' | 'MEMBER';
+  joinedAt: string;
 };
 
 export type ClubsApiResponse<T> = {

@@ -1,5 +1,6 @@
 import type { Prisma, PrismaClient } from '../../../prisma/generated/client.js';
-import type { ClubCategory, ClubRole } from '../../../prisma/generated/enums.js';
+import type { ClubCategory, ClubRole, ClubStatus } from '../../../prisma/generated/enums.js';
+import { ClubStatus as ClubStatusValue } from '../../../prisma/generated/enums.js';
 import { prisma } from '../../lib/prisma.js';
 
 type ClubWithOwnerAndMemberCount = {
@@ -9,6 +10,7 @@ type ClubWithOwnerAndMemberCount = {
   category: ClubCategory;
   logoUrl: string | null;
   coverImageUrl: string | null;
+  status: ClubStatus;
   createdAt: Date;
   updatedAt: Date;
   owner: {
@@ -74,6 +76,7 @@ function mapClub(club: ClubWithOwnerAndMemberCountRecord): ClubWithOwnerAndMembe
     category: club.category,
     logoUrl: club.logoUrl,
     coverImageUrl: club.coverImageUrl,
+    status: club.status,
     createdAt: club.createdAt,
     updatedAt: club.updatedAt,
     owner: {
@@ -131,9 +134,24 @@ export class ClubRepository {
       .then((club) => (club ? mapClub(club) : null));
   }
 
-  public findAll(): Promise<ClubWithOwnerAndMemberCount[]> {
+  public findAll(status?: ClubStatus): Promise<ClubWithOwnerAndMemberCount[]> {
     return db.club
       .findMany({
+        where: status ? { status } : undefined,
+        include: clubWithOwnerAndMemberCountInclude,
+        orderBy: {
+          createdAt: 'desc',
+        },
+      })
+      .then((clubs) => clubs.map((club) => mapClub(club)));
+  }
+
+  public findPending(): Promise<ClubWithOwnerAndMemberCount[]> {
+    return db.club
+      .findMany({
+        where: {
+          status: ClubStatusValue.PENDING,
+        },
         include: clubWithOwnerAndMemberCountInclude,
         orderBy: {
           createdAt: 'desc',
@@ -149,6 +167,20 @@ export class ClubRepository {
           id,
         },
         data,
+        include: clubWithOwnerAndMemberCountInclude,
+      })
+      .then((club) => mapClub(club));
+  }
+
+  public updateStatus(id: string, status: ClubStatus): Promise<ClubWithOwnerAndMemberCount> {
+    return db.club
+      .update({
+        where: {
+          id,
+        },
+        data: {
+          status,
+        },
         include: clubWithOwnerAndMemberCountInclude,
       })
       .then((club) => mapClub(club));
@@ -201,4 +233,40 @@ export class ClubRepository {
       })
       .then((clubMember) => mapClubMember(clubMember));
   }
+
+  public findMembers(clubId: string): Promise<ClubMemberWithUser[]> {
+    return db.clubMember
+      .findMany({
+        where: {
+          clubId,
+        },
+        include: clubMemberWithUserInclude,
+        orderBy: {
+          joinedAt: 'asc',
+        },
+      })
+      .then((members) => members.map((member) => mapClubMember(member)));
+  }
+
+  public updateMemberRole(
+    clubId: string,
+    userId: string,
+    role: ClubRole,
+  ): Promise<ClubMemberWithUser> {
+    return db.clubMember
+      .update({
+        where: {
+          clubId_userId: {
+            clubId,
+            userId,
+          },
+        },
+        data: {
+          role,
+        },
+        include: clubMemberWithUserInclude,
+      })
+      .then((clubMember) => mapClubMember(clubMember));
+  }
 }
+

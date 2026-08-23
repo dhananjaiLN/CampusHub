@@ -2,9 +2,11 @@ import { useEffect, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { PageHeader } from '@/components/PageHeader';
 import { PageLayout } from '@/layouts/PageLayout';
+import { useAuth } from '@/features/auth/use-auth';
 import { getFriendlyErrorMessage } from '@/lib/api-error';
 import { useToast } from '@/providers/ToastProvider';
 import { ClubForm } from '@/features/clubs/ClubForm';
@@ -13,8 +15,10 @@ import { useCreateClubMutation } from '@/features/clubs/use-create-club';
 
 export function CreateClubPage() {
   const navigate = useNavigate();
+  const auth = useAuth();
   const toast = useToast();
   const createClubMutation = useCreateClubMutation();
+  const isSystemAdmin = auth.user?.role === 'ADMIN';
 
   const {
     register,
@@ -44,8 +48,16 @@ export function CreateClubPage() {
 
   const onSubmit = handleSubmit(async (values) => {
     await createClubMutation.mutateAsync(values);
-    toast.success('Club created', 'Your club is now visible on the dashboard.');
-    navigate('/dashboard', { replace: true });
+    if (isSystemAdmin) {
+      toast.success('Club Registered', 'The organization has been created and published.');
+      navigate('/admin', { replace: true });
+    } else {
+      toast.success(
+        'Club Request Submitted',
+        'Your club registration request has been submitted for administrator approval.',
+      );
+      navigate('/dashboard', { replace: true });
+    }
   });
 
   const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -54,32 +66,49 @@ export function CreateClubPage() {
 
   return (
     <PageLayout>
-      <section className="space-y-6">
+      <section className="mx-auto max-w-2xl space-y-6 animate-fadeIn">
         <PageHeader
-          title="Create club"
-          description="Add a new student club and make it available on CampusHub."
+          title={isSystemAdmin ? 'Register New Campus Organization' : 'Request New Student Club'}
+          description={
+            isSystemAdmin
+              ? 'Create and publish an official student organization directly to the platform.'
+              : 'Submit a new student club application for administrator review and approval.'
+          }
           actions={
-            <Link to="/dashboard">
-              <Button variant="secondary">Back to dashboard</Button>
+            <Link to={isSystemAdmin ? '/admin' : '/dashboard'}>
+              <Button variant="secondary">Back</Button>
             </Link>
           }
         />
 
-        <div className="rounded-[28px] border border-slate-800 bg-slate-900/70 p-8 shadow-2xl shadow-slate-950/40 backdrop-blur">
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 card-shadow space-y-6">
+          <div className="rounded-2xl border border-slate-200 bg-[#F8F6F0]/60 p-4 text-xs text-slate-700 space-y-1">
+            <div className="flex items-center gap-2">
+              <Badge variant={isSystemAdmin ? 'admin' : 'pending'}>
+                {isSystemAdmin ? 'Direct Publication' : 'Requires Approval'}
+              </Badge>
+            </div>
+            <p className="mt-1 text-[11px] text-slate-600 font-medium">
+              {isSystemAdmin
+                ? 'As a System Administrator, this club will be immediately active.'
+                : 'Your submission will enter the Admin Review Queue. You will receive an in-app notification once reviewed.'}
+            </p>
+          </div>
+
           <ClubForm
             register={register}
             errors={errors}
             isSubmitting={createClubMutation.isPending}
             onSubmit={handleFormSubmit}
             rootError={errors.root?.message}
-            submitLabel="Create club"
+            submitLabel={isSystemAdmin ? 'Create & Publish Club' : 'Submit Application for Review'}
           />
 
           <Button
             type="button"
             variant="ghost"
-            className="mt-4 w-full"
-            onClick={() => navigate('/dashboard')}
+            className="w-full text-slate-500 hover:text-[#161326]"
+            onClick={() => navigate(isSystemAdmin ? '/admin' : '/dashboard')}
           >
             Cancel
           </Button>

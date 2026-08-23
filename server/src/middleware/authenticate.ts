@@ -52,3 +52,27 @@ export async function authenticate(
     next(error);
   }
 }
+
+export async function optionalAuthenticate(
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+): Promise<void> {
+  if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
+    return next();
+  }
+
+  try {
+    const token = req.headers.authorization.slice('Bearer '.length).trim();
+    if (!token || token.includes(' ')) return next();
+    const payload = verifyAccessToken(token);
+    const user = await userRepository.findById(payload.id);
+    if (user) {
+      req.user = user;
+    }
+  } catch {
+    // Silent fail for optional auth
+  }
+
+  next();
+}

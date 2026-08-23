@@ -16,19 +16,23 @@ export function FormField({
   ...props
 }: FormFieldProps) {
   return (
-    <label className="block space-y-2">
+    <label className="block space-y-1.5">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-slate-200">{label}</span>
+        <span className="text-xs font-bold text-slate-700">
+          {label}
+        </span>
         {rightSlot}
       </div>
       <input
         {...props}
-        className={`w-full rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 ${className}`}
+        className={`w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-[#161326] outline-none transition-all placeholder:text-slate-400 focus:border-[#FF5A5F] focus:ring-4 focus:ring-[#FF5A5F]/15 ${
+          error ? 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/20' : ''
+        } ${className}`}
       />
       {error ? (
-        <p className="text-sm text-rose-400">{error}</p>
+        <p className="text-xs font-medium text-rose-500 animate-fadeIn">{error}</p>
       ) : helperText ? (
-        <p className="text-sm text-slate-500">{helperText}</p>
+        <p className="text-xs text-slate-500">{helperText}</p>
       ) : null}
     </label>
   );

@@ -12,13 +12,13 @@ export function ProfilePage() {
   }
 
   return (
-    <section className="space-y-6">
+    <section className="mx-auto max-w-3xl space-y-6 animate-fadeIn">
       <PageHeader
-        title="Profile"
-        description="Review your account information and keep your display name current."
+        title="Student Profile"
+        description="Review your CampusHub account identity and update your details."
         actions={
           <Link to="/profile/edit">
-            <Button>Edit profile</Button>
+            <Button variant="primary">Edit Profile</Button>
           </Link>
         }
       />

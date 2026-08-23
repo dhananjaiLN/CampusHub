@@ -1,0 +1,67 @@
+import type { ClubCategory, ClubStatus, EventStatus, AnnouncementStatus } from '../../../prisma/generated/enums.js';
+
+export type PublicSearchResultClub = {
+  type: 'CLUB';
+  id: string;
+  name: string;
+  description: string;
+  category: ClubCategory;
+  logoUrl: string | null;
+  coverImageUrl: string | null;
+  status: ClubStatus;
+  owner: {
+    id: string;
+    name: string;
+  };
+  memberCount: number;
+  createdAt: string;
+};
+
+export type PublicSearchResultEvent = {
+  type: 'EVENT';
+  id: string;
+  clubId: string;
+  clubName: string;
+  title: string;
+  description: string;
+  location: string | null;
+  startTime: string;
+  endTime: string;
+  capacity: number;
+  registrationCount: number;
+  remainingSlots: number;
+  status: EventStatus;
+  createdAt: string;
+};
+
+export type PublicSearchResultAnnouncement = {
+  type: 'ANNOUNCEMENT';
+  id: string;
+  clubId: string;
+  clubName: string;
+  authorId: string;
+  authorName: string;
+  title: string;
+  content: string;
+  status: AnnouncementStatus;
+  createdAt: string;
+};
+
+export type PaginatedSearchResponse<T> = {
+  results: T[];
+  total: number;
+  page: number;
+  limit: number;
+  hasNextPage: boolean;
+};
+
+export type CappedSection<T> = {
+  results: T[];
+  total: number;
+};
+
+export type SearchAllResponse = {
+  clubs: CappedSection<PublicSearchResultClub>;
+  events: CappedSection<PublicSearchResultEvent>;
+  announcements: CappedSection<PublicSearchResultAnnouncement>;
+};

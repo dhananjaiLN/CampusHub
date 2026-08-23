@@ -48,7 +48,7 @@ export function EditProfilePage() {
 
   const onSubmit = handleSubmit(async (values) => {
     await updateProfileMutation.mutateAsync(values);
-    toast.success('Profile updated', 'Your changes were saved successfully.');
+    toast.success('Profile updated', 'Your display name was saved successfully.');
     navigate('/profile', { replace: true });
   });
 
@@ -57,26 +57,28 @@ export function EditProfilePage() {
   }
 
   return (
-    <section className="space-y-6">
-      <PageHeader title="Edit profile" description="Update your display name." />
+    <section className="mx-auto max-w-2xl space-y-6 animate-fadeIn">
+      <PageHeader title="Edit Profile" description="Update your display name across CampusHub." />
 
-      <div className="max-w-2xl rounded-[28px] border border-slate-800 bg-slate-900/70 p-8 shadow-2xl shadow-slate-950/40 backdrop-blur">
-        <form className="space-y-5" onSubmit={onSubmit} noValidate>
+      <div className="rounded-3xl border border-slate-200 bg-white p-8 card-shadow">
+        <form className="space-y-6" onSubmit={onSubmit} noValidate>
           <FormField
-            label="Name"
+            label="Full Display Name"
             type="text"
             autoComplete="name"
-            placeholder="Your name"
+            placeholder="Your full name"
             {...register('name')}
             error={errors.name?.message}
           />
           {errors.root?.message ? (
-            <p className="text-sm text-rose-400">{errors.root.message}</p>
+            <p className="text-xs font-medium text-rose-500 animate-fadeIn">
+              {errors.root.message}
+            </p>
           ) : null}
 
-          <div className="flex flex-wrap gap-3">
-            <Button type="submit" disabled={updateProfileMutation.isPending}>
-              {updateProfileMutation.isPending ? 'Saving...' : 'Save changes'}
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Button type="submit" variant="accent" disabled={updateProfileMutation.isPending}>
+              {updateProfileMutation.isPending ? 'Saving...' : 'Save Profile Changes'}
             </Button>
             <Button type="button" variant="secondary" onClick={() => navigate('/profile')}>
               Cancel

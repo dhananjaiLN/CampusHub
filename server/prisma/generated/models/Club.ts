@@ -32,6 +32,7 @@ export type ClubMinAggregateOutputType = {
   logoUrl: string | null
   coverImageUrl: string | null
   ownerId: string | null
+  status: $Enums.ClubStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +45,7 @@ export type ClubMaxAggregateOutputType = {
   logoUrl: string | null
   coverImageUrl: string | null
   ownerId: string | null
+  status: $Enums.ClubStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +58,7 @@ export type ClubCountAggregateOutputType = {
   logoUrl: number
   coverImageUrl: number
   ownerId: number
+  status: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -70,6 +73,7 @@ export type ClubMinAggregateInputType = {
   logoUrl?: true
   coverImageUrl?: true
   ownerId?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +86,7 @@ export type ClubMaxAggregateInputType = {
   logoUrl?: true
   coverImageUrl?: true
   ownerId?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -94,6 +99,7 @@ export type ClubCountAggregateInputType = {
   logoUrl?: true
   coverImageUrl?: true
   ownerId?: true
+  status?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -179,6 +185,7 @@ export type ClubGroupByOutputType = {
   logoUrl: string | null
   coverImageUrl: string | null
   ownerId: string
+  status: $Enums.ClubStatus
   createdAt: Date
   updatedAt: Date
   _count: ClubCountAggregateOutputType | null
@@ -212,10 +219,13 @@ export type ClubWhereInput = {
   logoUrl?: Prisma.StringNullableFilter<"Club"> | string | null
   coverImageUrl?: Prisma.StringNullableFilter<"Club"> | string | null
   ownerId?: Prisma.StringFilter<"Club"> | string
+  status?: Prisma.EnumClubStatusFilter<"Club"> | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   members?: Prisma.ClubMemberListRelationFilter
+  events?: Prisma.EventListRelationFilter
+  announcements?: Prisma.AnnouncementListRelationFilter
 }
 
 export type ClubOrderByWithRelationInput = {
@@ -226,10 +236,13 @@ export type ClubOrderByWithRelationInput = {
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   members?: Prisma.ClubMemberOrderByRelationAggregateInput
+  events?: Prisma.EventOrderByRelationAggregateInput
+  announcements?: Prisma.AnnouncementOrderByRelationAggregateInput
 }
 
 export type ClubWhereUniqueInput = Prisma.AtLeast<{
@@ -243,10 +256,13 @@ export type ClubWhereUniqueInput = Prisma.AtLeast<{
   logoUrl?: Prisma.StringNullableFilter<"Club"> | string | null
   coverImageUrl?: Prisma.StringNullableFilter<"Club"> | string | null
   ownerId?: Prisma.StringFilter<"Club"> | string
+  status?: Prisma.EnumClubStatusFilter<"Club"> | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   members?: Prisma.ClubMemberListRelationFilter
+  events?: Prisma.EventListRelationFilter
+  announcements?: Prisma.AnnouncementListRelationFilter
 }, "id" | "name">
 
 export type ClubOrderByWithAggregationInput = {
@@ -257,6 +273,7 @@ export type ClubOrderByWithAggregationInput = {
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ClubCountOrderByAggregateInput
@@ -275,6 +292,7 @@ export type ClubScalarWhereWithAggregatesInput = {
   logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Club"> | string | null
   coverImageUrl?: Prisma.StringNullableWithAggregatesFilter<"Club"> | string | null
   ownerId?: Prisma.StringWithAggregatesFilter<"Club"> | string
+  status?: Prisma.EnumClubStatusWithAggregatesFilter<"Club"> | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Club"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Club"> | Date | string
 }
@@ -286,10 +304,13 @@ export type ClubCreateInput = {
   category: $Enums.ClubCategory
   logoUrl?: string | null
   coverImageUrl?: string | null
+  status?: $Enums.ClubStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutOwnedClubsInput
   members?: Prisma.ClubMemberCreateNestedManyWithoutClubInput
+  events?: Prisma.EventCreateNestedManyWithoutClubInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutClubInput
 }
 
 export type ClubUncheckedCreateInput = {
@@ -300,9 +321,12 @@ export type ClubUncheckedCreateInput = {
   logoUrl?: string | null
   coverImageUrl?: string | null
   ownerId: string
+  status?: $Enums.ClubStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutClubInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutClubInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutClubInput
 }
 
 export type ClubUpdateInput = {
@@ -312,10 +336,13 @@ export type ClubUpdateInput = {
   category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutOwnedClubsNestedInput
   members?: Prisma.ClubMemberUpdateManyWithoutClubNestedInput
+  events?: Prisma.EventUpdateManyWithoutClubNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutClubNestedInput
 }
 
 export type ClubUncheckedUpdateInput = {
@@ -326,9 +353,12 @@ export type ClubUncheckedUpdateInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.ClubMemberUncheckedUpdateManyWithoutClubNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutClubNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutClubNestedInput
 }
 
 export type ClubCreateManyInput = {
@@ -339,6 +369,7 @@ export type ClubCreateManyInput = {
   logoUrl?: string | null
   coverImageUrl?: string | null
   ownerId: string
+  status?: $Enums.ClubStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -350,6 +381,7 @@ export type ClubUpdateManyMutationInput = {
   category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -362,6 +394,7 @@ export type ClubUncheckedUpdateManyInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -384,6 +417,7 @@ export type ClubCountOrderByAggregateInput = {
   logoUrl?: Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -396,6 +430,7 @@ export type ClubMaxOrderByAggregateInput = {
   logoUrl?: Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -408,6 +443,7 @@ export type ClubMinOrderByAggregateInput = {
   logoUrl?: Prisma.SortOrder
   coverImageUrl?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -467,6 +503,10 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type EnumClubStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ClubStatus
+}
+
 export type ClubCreateNestedOneWithoutMembersInput = {
   create?: Prisma.XOR<Prisma.ClubCreateWithoutMembersInput, Prisma.ClubUncheckedCreateWithoutMembersInput>
   connectOrCreate?: Prisma.ClubCreateOrConnectWithoutMembersInput
@@ -481,6 +521,34 @@ export type ClubUpdateOneRequiredWithoutMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutMembersInput, Prisma.ClubUpdateWithoutMembersInput>, Prisma.ClubUncheckedUpdateWithoutMembersInput>
 }
 
+export type ClubCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutEventsInput, Prisma.ClubUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutEventsInput
+  connect?: Prisma.ClubWhereUniqueInput
+}
+
+export type ClubUpdateOneRequiredWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutEventsInput, Prisma.ClubUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.ClubUpsertWithoutEventsInput
+  connect?: Prisma.ClubWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutEventsInput, Prisma.ClubUpdateWithoutEventsInput>, Prisma.ClubUncheckedUpdateWithoutEventsInput>
+}
+
+export type ClubCreateNestedOneWithoutAnnouncementsInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutAnnouncementsInput, Prisma.ClubUncheckedCreateWithoutAnnouncementsInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutAnnouncementsInput
+  connect?: Prisma.ClubWhereUniqueInput
+}
+
+export type ClubUpdateOneRequiredWithoutAnnouncementsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutAnnouncementsInput, Prisma.ClubUncheckedCreateWithoutAnnouncementsInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutAnnouncementsInput
+  upsert?: Prisma.ClubUpsertWithoutAnnouncementsInput
+  connect?: Prisma.ClubWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutAnnouncementsInput, Prisma.ClubUpdateWithoutAnnouncementsInput>, Prisma.ClubUncheckedUpdateWithoutAnnouncementsInput>
+}
+
 export type ClubCreateWithoutOwnerInput = {
   id?: string
   name: string
@@ -488,9 +556,12 @@ export type ClubCreateWithoutOwnerInput = {
   category: $Enums.ClubCategory
   logoUrl?: string | null
   coverImageUrl?: string | null
+  status?: $Enums.ClubStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.ClubMemberCreateNestedManyWithoutClubInput
+  events?: Prisma.EventCreateNestedManyWithoutClubInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutClubInput
 }
 
 export type ClubUncheckedCreateWithoutOwnerInput = {
@@ -500,9 +571,12 @@ export type ClubUncheckedCreateWithoutOwnerInput = {
   category: $Enums.ClubCategory
   logoUrl?: string | null
   coverImageUrl?: string | null
+  status?: $Enums.ClubStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutClubInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutClubInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutClubInput
 }
 
 export type ClubCreateOrConnectWithoutOwnerInput = {
@@ -542,6 +616,7 @@ export type ClubScalarWhereInput = {
   logoUrl?: Prisma.StringNullableFilter<"Club"> | string | null
   coverImageUrl?: Prisma.StringNullableFilter<"Club"> | string | null
   ownerId?: Prisma.StringFilter<"Club"> | string
+  status?: Prisma.EnumClubStatusFilter<"Club"> | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Club"> | Date | string
 }
@@ -553,9 +628,12 @@ export type ClubCreateWithoutMembersInput = {
   category: $Enums.ClubCategory
   logoUrl?: string | null
   coverImageUrl?: string | null
+  status?: $Enums.ClubStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutOwnedClubsInput
+  events?: Prisma.EventCreateNestedManyWithoutClubInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutClubInput
 }
 
 export type ClubUncheckedCreateWithoutMembersInput = {
@@ -566,8 +644,11 @@ export type ClubUncheckedCreateWithoutMembersInput = {
   logoUrl?: string | null
   coverImageUrl?: string | null
   ownerId: string
+  status?: $Enums.ClubStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutClubInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutClubInput
 }
 
 export type ClubCreateOrConnectWithoutMembersInput = {
@@ -593,9 +674,12 @@ export type ClubUpdateWithoutMembersInput = {
   category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutOwnedClubsNestedInput
+  events?: Prisma.EventUpdateManyWithoutClubNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutClubNestedInput
 }
 
 export type ClubUncheckedUpdateWithoutMembersInput = {
@@ -606,8 +690,163 @@ export type ClubUncheckedUpdateWithoutMembersInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.EventUncheckedUpdateManyWithoutClubNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutClubNestedInput
+}
+
+export type ClubCreateWithoutEventsInput = {
+  id?: string
+  name: string
+  description: string
+  category: $Enums.ClubCategory
+  logoUrl?: string | null
+  coverImageUrl?: string | null
+  status?: $Enums.ClubStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutOwnedClubsInput
+  members?: Prisma.ClubMemberCreateNestedManyWithoutClubInput
+  announcements?: Prisma.AnnouncementCreateNestedManyWithoutClubInput
+}
+
+export type ClubUncheckedCreateWithoutEventsInput = {
+  id?: string
+  name: string
+  description: string
+  category: $Enums.ClubCategory
+  logoUrl?: string | null
+  coverImageUrl?: string | null
+  ownerId: string
+  status?: $Enums.ClubStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutClubInput
+  announcements?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutClubInput
+}
+
+export type ClubCreateOrConnectWithoutEventsInput = {
+  where: Prisma.ClubWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClubCreateWithoutEventsInput, Prisma.ClubUncheckedCreateWithoutEventsInput>
+}
+
+export type ClubUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.ClubUpdateWithoutEventsInput, Prisma.ClubUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.ClubCreateWithoutEventsInput, Prisma.ClubUncheckedCreateWithoutEventsInput>
+  where?: Prisma.ClubWhereInput
+}
+
+export type ClubUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.ClubWhereInput
+  data: Prisma.XOR<Prisma.ClubUpdateWithoutEventsInput, Prisma.ClubUncheckedUpdateWithoutEventsInput>
+}
+
+export type ClubUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutOwnedClubsNestedInput
+  members?: Prisma.ClubMemberUpdateManyWithoutClubNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutClubNestedInput
+}
+
+export type ClubUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.ClubMemberUncheckedUpdateManyWithoutClubNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutClubNestedInput
+}
+
+export type ClubCreateWithoutAnnouncementsInput = {
+  id?: string
+  name: string
+  description: string
+  category: $Enums.ClubCategory
+  logoUrl?: string | null
+  coverImageUrl?: string | null
+  status?: $Enums.ClubStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutOwnedClubsInput
+  members?: Prisma.ClubMemberCreateNestedManyWithoutClubInput
+  events?: Prisma.EventCreateNestedManyWithoutClubInput
+}
+
+export type ClubUncheckedCreateWithoutAnnouncementsInput = {
+  id?: string
+  name: string
+  description: string
+  category: $Enums.ClubCategory
+  logoUrl?: string | null
+  coverImageUrl?: string | null
+  ownerId: string
+  status?: $Enums.ClubStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.ClubMemberUncheckedCreateNestedManyWithoutClubInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutClubInput
+}
+
+export type ClubCreateOrConnectWithoutAnnouncementsInput = {
+  where: Prisma.ClubWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClubCreateWithoutAnnouncementsInput, Prisma.ClubUncheckedCreateWithoutAnnouncementsInput>
+}
+
+export type ClubUpsertWithoutAnnouncementsInput = {
+  update: Prisma.XOR<Prisma.ClubUpdateWithoutAnnouncementsInput, Prisma.ClubUncheckedUpdateWithoutAnnouncementsInput>
+  create: Prisma.XOR<Prisma.ClubCreateWithoutAnnouncementsInput, Prisma.ClubUncheckedCreateWithoutAnnouncementsInput>
+  where?: Prisma.ClubWhereInput
+}
+
+export type ClubUpdateToOneWithWhereWithoutAnnouncementsInput = {
+  where?: Prisma.ClubWhereInput
+  data: Prisma.XOR<Prisma.ClubUpdateWithoutAnnouncementsInput, Prisma.ClubUncheckedUpdateWithoutAnnouncementsInput>
+}
+
+export type ClubUpdateWithoutAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutOwnedClubsNestedInput
+  members?: Prisma.ClubMemberUpdateManyWithoutClubNestedInput
+  events?: Prisma.EventUpdateManyWithoutClubNestedInput
+}
+
+export type ClubUncheckedUpdateWithoutAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.ClubMemberUncheckedUpdateManyWithoutClubNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutClubNestedInput
 }
 
 export type ClubCreateManyOwnerInput = {
@@ -617,6 +856,7 @@ export type ClubCreateManyOwnerInput = {
   category: $Enums.ClubCategory
   logoUrl?: string | null
   coverImageUrl?: string | null
+  status?: $Enums.ClubStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -628,9 +868,12 @@ export type ClubUpdateWithoutOwnerInput = {
   category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.ClubMemberUpdateManyWithoutClubNestedInput
+  events?: Prisma.EventUpdateManyWithoutClubNestedInput
+  announcements?: Prisma.AnnouncementUpdateManyWithoutClubNestedInput
 }
 
 export type ClubUncheckedUpdateWithoutOwnerInput = {
@@ -640,9 +883,12 @@ export type ClubUncheckedUpdateWithoutOwnerInput = {
   category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.ClubMemberUncheckedUpdateManyWithoutClubNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutClubNestedInput
+  announcements?: Prisma.AnnouncementUncheckedUpdateManyWithoutClubNestedInput
 }
 
 export type ClubUncheckedUpdateManyWithoutOwnerInput = {
@@ -652,6 +898,7 @@ export type ClubUncheckedUpdateManyWithoutOwnerInput = {
   category?: Prisma.EnumClubCategoryFieldUpdateOperationsInput | $Enums.ClubCategory
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   coverImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumClubStatusFieldUpdateOperationsInput | $Enums.ClubStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -663,10 +910,14 @@ export type ClubUncheckedUpdateManyWithoutOwnerInput = {
 
 export type ClubCountOutputType = {
   members: number
+  events: number
+  announcements: number
 }
 
 export type ClubCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | ClubCountOutputTypeCountMembersArgs
+  events?: boolean | ClubCountOutputTypeCountEventsArgs
+  announcements?: boolean | ClubCountOutputTypeCountAnnouncementsArgs
 }
 
 /**
@@ -686,6 +937,20 @@ export type ClubCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.ClubMemberWhereInput
 }
 
+/**
+ * ClubCountOutputType without action
+ */
+export type ClubCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EventWhereInput
+}
+
+/**
+ * ClubCountOutputType without action
+ */
+export type ClubCountOutputTypeCountAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AnnouncementWhereInput
+}
+
 
 export type ClubSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -695,10 +960,13 @@ export type ClubSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   logoUrl?: boolean
   coverImageUrl?: boolean
   ownerId?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Club$membersArgs<ExtArgs>
+  events?: boolean | Prisma.Club$eventsArgs<ExtArgs>
+  announcements?: boolean | Prisma.Club$announcementsArgs<ExtArgs>
   _count?: boolean | Prisma.ClubCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["club"]>
 
@@ -710,6 +978,7 @@ export type ClubSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   logoUrl?: boolean
   coverImageUrl?: boolean
   ownerId?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -723,6 +992,7 @@ export type ClubSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   logoUrl?: boolean
   coverImageUrl?: boolean
   ownerId?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -736,14 +1006,17 @@ export type ClubSelectScalar = {
   logoUrl?: boolean
   coverImageUrl?: boolean
   ownerId?: boolean
+  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClubOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "category" | "logoUrl" | "coverImageUrl" | "ownerId" | "createdAt" | "updatedAt", ExtArgs["result"]["club"]>
+export type ClubOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "category" | "logoUrl" | "coverImageUrl" | "ownerId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["club"]>
 export type ClubInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Club$membersArgs<ExtArgs>
+  events?: boolean | Prisma.Club$eventsArgs<ExtArgs>
+  announcements?: boolean | Prisma.Club$announcementsArgs<ExtArgs>
   _count?: boolean | Prisma.ClubCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClubIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -758,6 +1031,8 @@ export type $ClubPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     owner: Prisma.$UserPayload<ExtArgs>
     members: Prisma.$ClubMemberPayload<ExtArgs>[]
+    events: Prisma.$EventPayload<ExtArgs>[]
+    announcements: Prisma.$AnnouncementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -767,6 +1042,7 @@ export type $ClubPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     logoUrl: string | null
     coverImageUrl: string | null
     ownerId: string
+    status: $Enums.ClubStatus
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["club"]>
@@ -1165,6 +1441,8 @@ export interface Prisma__ClubClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   members<T extends Prisma.Club$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.Club$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  announcements<T extends Prisma.Club$announcementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$announcementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1201,6 +1479,7 @@ export interface ClubFieldRefs {
   readonly logoUrl: Prisma.FieldRef<"Club", 'String'>
   readonly coverImageUrl: Prisma.FieldRef<"Club", 'String'>
   readonly ownerId: Prisma.FieldRef<"Club", 'String'>
+  readonly status: Prisma.FieldRef<"Club", 'ClubStatus'>
   readonly createdAt: Prisma.FieldRef<"Club", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Club", 'DateTime'>
 }
@@ -1625,6 +1904,54 @@ export type Club$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.ClubMemberScalarFieldEnum | Prisma.ClubMemberScalarFieldEnum[]
+}
+
+/**
+ * Club.events
+ */
+export type Club$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Event
+   */
+  select?: Prisma.EventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Event
+   */
+  omit?: Prisma.EventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
+  where?: Prisma.EventWhereInput
+  orderBy?: Prisma.EventOrderByWithRelationInput | Prisma.EventOrderByWithRelationInput[]
+  cursor?: Prisma.EventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EventScalarFieldEnum | Prisma.EventScalarFieldEnum[]
+}
+
+/**
+ * Club.announcements
+ */
+export type Club$announcementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Announcement
+   */
+  select?: Prisma.AnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Announcement
+   */
+  omit?: Prisma.AnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AnnouncementInclude<ExtArgs> | null
+  where?: Prisma.AnnouncementWhereInput
+  orderBy?: Prisma.AnnouncementOrderByWithRelationInput | Prisma.AnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.AnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AnnouncementScalarFieldEnum | Prisma.AnnouncementScalarFieldEnum[]
 }
 
 /**
